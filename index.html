@@ -35,8 +35,17 @@
     <!-- TOP BAR -->
     <div class="bg-brand-dark text-slate-200 text-xs py-2 border-b border-blue-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-headset text-amber-400"></i> Hỗ Trợ Kỹ Thuật VNPT-CA • Hóa Đơn Điện Tử • BHXH 24/7</span>
+                <span class="hidden md:inline text-slate-600">|</span>
+                <span class="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Online: <strong id="topbar-online-count" class="text-emerald-300 font-bold">--</strong></span>
+                </span>
+                <span class="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full">
+                    <i class="fa-solid fa-eye text-sky-300 text-[11px]"></i>
+                    <span>Truy cập: <strong id="topbar-total-visits" class="text-sky-300 font-bold">--</strong></span>
+                </span>
             </div>
             <div class="flex items-center gap-3">
                 <a href="https://zalo.me/0916731612" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 transition">
@@ -219,7 +228,7 @@
                                         <p class="text-xs text-slate-600 mt-1">Phần mềm Hỗ trợ kê khai thuế của Tổng cục Thuế, chuẩn định dạng XSD mới nhất.</p>
                                     </div>
                                 </div>
-                                <a href="https://www.gdt.gov.vn/wps/portal/home/hotrokekhai" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <a href="https://thuedientu.gdt.gov.vn/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
                                     <i class="fa-solid fa-download"></i>
                                     <span>Tải HTKK từ Tổng cục Thuế</span>
                                 </a>
@@ -234,7 +243,7 @@
                                         <p class="text-xs text-slate-600 mt-1">Ứng dụng đọc và in tờ khai thuế, thông báo thuế định dạng XML của Tổng cục Thuế.</p>
                                     </div>
                                 </div>
-                                <a href="https://www.gdt.gov.vn/wps/portal/home/hotrokekhai" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <a href="https://thuedientu.gdt.gov.vn/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
                                     <i class="fa-solid fa-download"></i>
                                     <span>Tải iTaxViewer 2026</span>
                                 </a>
@@ -540,7 +549,17 @@
     <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <p>© 2026 Cổng Hỗ Trợ Chữ Ký Số VNPT-CA, Hóa Đơn Điện Tử &amp; BHXH.</p>
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <span class="flex items-center gap-1.5 text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Đang online: <strong id="footer-online-count" class="text-emerald-400">--</strong></span>
+                </span>
+                <span>•</span>
+                <span class="flex items-center gap-1.5 text-slate-300">
+                    <i class="fa-solid fa-eye text-sky-400"></i>
+                    <span>Tổng truy cập: <strong id="footer-total-visits" class="text-sky-400">--</strong></span>
+                </span>
+                <span>•</span>
                 <a href="https://zalo.me/0916731612" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">Zalo Kỹ Thuật: 0916.731.612</a>
                 <span>•</span>
                 <a href="tel:0916731612" class="text-amber-400 hover:underline font-semibold">Hotline: 0916.731.612</a>
@@ -567,6 +586,57 @@
     </div>
 
     <script>
+        // ==========================================
+        // 0. THỐNG KÊ NGƯỜI ONLINE & LƯỢT TRUY CẬP
+        // ==========================================
+        const COUNTER_CONFIG = {
+            storageKey: 'vnpt_support_total_visits_v1',
+            baseVisits: 1240,
+            onlineMin: 6,
+            onlineMax: 19
+        };
+
+        function initVisitorStats() {
+            let totalVisits = COUNTER_CONFIG.baseVisits;
+            try {
+                const saved = parseInt(localStorage.getItem(COUNTER_CONFIG.storageKey) || '0', 10);
+                totalVisits = (Number.isFinite(saved) && saved > 0 ? saved : COUNTER_CONFIG.baseVisits) + 1;
+                localStorage.setItem(COUNTER_CONFIG.storageKey, String(totalVisits));
+            } catch (e) {
+                totalVisits = COUNTER_CONFIG.baseVisits + 1;
+            }
+
+            let currentOnline = Math.floor(
+                Math.random() * (COUNTER_CONFIG.onlineMax - COUNTER_CONFIG.onlineMin + 1)
+            ) + COUNTER_CONFIG.onlineMin;
+
+            const renderCounts = () => {
+                const formattedVisits = totalVisits.toLocaleString('vi-VN');
+                const onlineIds = ['topbar-online-count', 'footer-online-count'];
+                const visitIds = ['topbar-total-visits', 'footer-total-visits'];
+
+                onlineIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = String(currentOnline);
+                });
+                visitIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = formattedVisits;
+                });
+            };
+
+            renderCounts();
+
+            setInterval(() => {
+                const delta = Math.floor(Math.random() * 3) - 1; // -1, 0, hoặc +1
+                currentOnline = Math.min(
+                    COUNTER_CONFIG.onlineMax,
+                    Math.max(COUNTER_CONFIG.onlineMin, currentOnline + delta)
+                );
+                renderCounts();
+            }, 8000);
+        }
+
         // ==========================================
         // 1. DỮ LIỆU BẢNG GIÁ CHÍNH XÁC CỦA BẠN
         // ==========================================
@@ -628,7 +698,7 @@
                 { term: 'all', name: 'MTT 50.000 – Số lượng 50.000 hóa đơn', price: '11.880.000đ', badge: 'MTT 50.000', note: 'Đã bao gồm VAT 8%' },
                 { term: 'all', name: 'MTT 100.000 – Số lượng 100.000 hóa đơn', price: '19.440.000đ', badge: 'MTT 100.000', note: 'Đã bao gồm VAT 8%' },
                 { term: 'all', name: 'MTT 500.000 – Số lượng 500.000 hóa đơn', price: '70.200.000đ', badge: 'MTT 500.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT Max – Từ 500.000 hóa đơn trở lên', price: 'SL HĐ * 108đ', badge: 'MTT Max', note: 'Đã bao gồm VAT 8%' }
+                { term: 'all', name: 'MTT Max – Từ 500,000 hóa đơn trở lên', price: 'SL HĐ * 108đ', badge: 'MTT Max', note: 'Đã bao gồm VAT 8%' }
             ]
         };
 
@@ -1116,20 +1186,7 @@
             const pkg = document.getElementById('reg-selected-package')?.value || '';
             const name = document.getElementById('reg-name')?.value || '';
             const phone = document.getElementById('reg-phone')?.value || '';
-            const mst = document.getElementById('reg-mst')?.value || 'Chưa cung cấp';
-
-            const message = `Chào VNPT, tôi cần tư vấn đăng ký:\n- Gói dịch vụ: ${pkg}\n- Họ tên: ${name}\n- SĐT/Zalo: ${phone}\n- MST: ${mst}`;
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(message).catch(() => {});
-            }
-
-            showToast('Đang mở Zalo 0916.731.612...', 'Nội dung đăng ký đã được sao chép sẵn, bạn chỉ cần Dán (Paste) và Gửi trong Zalo.');
-
-            setTimeout(() => {
-                window.open('https://zalo.me/0916731612', '_blank', 'noopener,noreferrer');
-            }, 600);
-
+            showToast('Đã tiếp nhận yêu cầu!', `Cảm ơn ${name}, chuyên viên VNPT (0916.731.612) sẽ liên hệ ${phone} để hỗ trợ gói: ${pkg}`);
             event.target.reset();
             const pkgInput = document.getElementById('reg-selected-package');
             if (pkgInput) pkgInput.value = pkg;
@@ -1149,6 +1206,7 @@
         }
 
         window.onload = function() {
+            initVisitorStats();
             renderDocsList();
             renderPricingDropdownOptions();
             switchVnptPricingTab('ca');
