@@ -424,7 +424,7 @@
                     <form onsubmit="submitQuickRegister(event)" class="space-y-3">
                         <div>
                             <label class="block text-xs font-medium text-blue-100 mb-1">Gói dịch vụ quan tâm *</label>
-                            <input type="text" id="reg-selected-package" required value="Gia hạn VNPT CA Tổ chức DN - 1 Năm (1.249.855đ)" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <input type="text" id="reg-selected-package" required value="Gia hạn VNPT CA Tổ chức DN - 1 Năm (1.273.000đ)" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
                         </div>
                         <div>
                             <input type="text" id="reg-name" required placeholder="Họ tên người liên hệ *" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
@@ -479,7 +479,7 @@
                     <!-- 2. VNPT INVOICE -->
                     <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-amber-800">2. VNPT INVOICE (VAT 8%)</span>
+                            <span class="text-xs font-bold text-amber-800">2. VNPT INVOICE (VAT 10%)</span>
                             <span id="badge-vnpt-invoice" class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full"></span>
                         </div>
                         <select id="select-vnpt-invoice" onchange="updateSinglePackageDropdown('vnptInvoice')" class="w-full p-2 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-800"></select>
@@ -642,63 +642,63 @@
         // ==========================================
         const DEFAULT_PRICING_CATALOG = {
             vnptCa: [
-                { term: '1y', name: 'Gia hạn VNPT CA Tổ chức DN - 1 Năm', price: '1.249.855đ', badge: 'Gia hạn DN • 1 Năm', note: 'Gia hạn USB Token Tổ chức DN' },
-                { term: '2y', name: 'Gia hạn VNPT CA Tổ chức DN - 2 Năm', price: '2.151.163đ', badge: 'Gia hạn DN • 2 Năm', note: 'Gia hạn USB Token Tổ chức DN' },
-                { term: '3y', name: 'Gia hạn VNPT CA Tổ chức DN - 3 Năm', price: '2.859.055đ', badge: 'Gia hạn DN • 3 Năm', note: 'Gia hạn ưu đãi Tổ chức DN' },
-                { term: '1y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 1 Năm', price: '1.411.855đ', badge: 'ĐK mới DN • 1 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '2y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 2 Năm', price: '2.312.182đ', badge: 'ĐK mới DN • 2 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '3y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 3 Năm', price: '3.055.418đ', badge: 'ĐK mới DN • 3 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '1y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 1 Năm', price: '648.000đ', badge: 'Cá nhân TCDN • 1 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
-                { term: '2y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 2 Năm', price: '1.080.000đ', badge: 'Cá nhân TCDN • 2 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
-                { term: '3y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 3 Năm', price: '1.404.000đ', badge: 'Cá nhân TCDN • 3 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
-                { term: '1y', name: 'ĐK mới VNPT-CA Token Cá nhân trong TCDN - 1 Năm', price: '810.000đ', badge: 'ĐK mới Cá nhân • 1 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '2y', name: 'ĐK mới VNPT-CA Token Cá nhân trong TCDN - 2 Năm', price: '1.242.000đ', badge: 'ĐK mới Cá nhân • 2 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '3y', name: 'ĐK mới VNPT-CA Token Cá nhân TCDN - 3 Năm', price: '1.566.000đ', badge: 'ĐK mới Cá nhân • 3 Năm', note: 'Đã bao gồm USB Token' },
-                { term: '1y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 1 Năm', price: '1.249.855đ', badge: 'SmartCA DN • 1 Năm', note: 'Ký số từ xa TCDN' },
-                { term: '2y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 2 Năm', price: '2.150.182đ', badge: 'SmartCA DN • 2 Năm', note: 'Ký số từ xa TCDN' },
-                { term: '3y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 3 Năm', price: '2.859.055đ', badge: 'SmartCA DN • 3 Năm', note: 'Ký số từ xa TCDN' },
-                { term: '1y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 1 Năm', price: '486.000đ', badge: 'SmartCA Cá nhân • 1 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' },
-                { term: '2y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 2 Năm', price: '891.000đ', badge: 'SmartCA Cá nhân • 2 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' },
-                { term: '3y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 3 Năm', price: '1.134.000đ', badge: 'SmartCA Cá nhân • 3 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' }
+                { term: '1y', name: 'Gia hạn VNPT CA Tổ chức DN - 1 Năm', price: '1.273.000đ', badge: 'Gia hạn DN • 1 Năm', note: 'Gia hạn USB Token Tổ chức DN' },
+                { term: '2y', name: 'Gia hạn VNPT CA Tổ chức DN - 2 Năm', price: '2.191.000đ', badge: 'Gia hạn DN • 2 Năm', note: 'Gia hạn USB Token Tổ chức DN' },
+                { term: '3y', name: 'Gia hạn VNPT CA Tổ chức DN - 3 Năm', price: '2.912.000đ', badge: 'Gia hạn DN • 3 Năm', note: 'Gia hạn ưu đãi Tổ chức DN' },
+                { term: '1y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 1 Năm', price: '1.438.000đ', badge: 'ĐK mới DN • 1 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '2y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 2 Năm', price: '2.355.000đ', badge: 'ĐK mới DN • 2 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '3y', name: 'ĐK mới VNPT-CA USB Token Tổ chức DN - 3 Năm', price: '3.112.000đ', badge: 'ĐK mới DN • 3 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '1y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 1 Năm', price: '660.000đ', badge: 'Cá nhân TCDN • 1 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
+                { term: '2y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 2 Năm', price: '1.100.000đ', badge: 'Cá nhân TCDN • 2 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
+                { term: '3y', name: 'Gia hạn VNPT CA Cá nhân trong TCDN - 3 Năm', price: '1.430.000đ', badge: 'Cá nhân TCDN • 3 Năm', note: 'Gia hạn Cá nhân trong TCDN' },
+                { term: '1y', name: 'ĐK mới VNPT-CA Token Cá nhân trong TCDN - 1 Năm', price: '825.000đ', badge: 'ĐK mới Cá nhân • 1 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '2y', name: 'ĐK mới VNPT-CA Token Cá nhân trong TCDN - 2 Năm', price: '1.265.000đ', badge: 'ĐK mới Cá nhân • 2 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '3y', name: 'ĐK mới VNPT-CA Token Cá nhân TCDN - 3 Năm', price: '1.595.000đ', badge: 'ĐK mới Cá nhân • 3 Năm', note: 'Đã bao gồm USB Token' },
+                { term: '1y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 1 Năm', price: '1.273.000đ', badge: 'SmartCA DN • 1 Năm', note: 'Ký số từ xa TCDN' },
+                { term: '2y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 2 Năm', price: '2.190.000đ', badge: 'SmartCA DN • 2 Năm', note: 'Ký số từ xa TCDN' },
+                { term: '3y', name: 'VNPT SmartCA từ xa (Khách hàng TCDN) - 3 Năm', price: '2.912.000đ', badge: 'SmartCA DN • 3 Năm', note: 'Ký số từ xa TCDN' },
+                { term: '1y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 1 Năm', price: '495.000đ', badge: 'SmartCA Cá nhân • 1 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' },
+                { term: '2y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 2 Năm', price: '907.500đ', badge: 'SmartCA Cá nhân • 2 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' },
+                { term: '3y', name: 'VNPT SmartCA từ xa (Cá nhân trong tổ chức) - 3 Năm', price: '1.155.000đ', badge: 'SmartCA Cá nhân • 3 Năm', note: 'Ký từ xa Cá nhân trong tổ chức' }
             ],
             vnptInvoice: [
-                { term: 'all', name: 'HD 300 NEW (300 hóa đơn)', price: '421.200đ', badge: 'HD 300 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD 500 NEW (500 hóa đơn)', price: '589.680đ', badge: 'HD 500 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD 1000 NEW (1.000 hóa đơn)', price: '940.680đ', badge: 'HD 1000 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD 2000 NEW (2.000 hóa đơn)', price: '1.404.000đ', badge: 'HD 2000 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD 5000 NEW (5.000 hóa đơn)', price: '3.018.600đ', badge: 'HD 5000 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD 10000 NEW (10.000 hóa đơn)', price: '5.054.400đ', badge: 'HD 10000 NEW', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'HD MAX NEW (>10.000 hóa đơn)', price: 'SL HĐ * 421đ', badge: 'HD MAX NEW', note: 'Đã bao gồm VAT 8%' }
+                { term: 'all', name: 'HD 300 NEW (300 hóa đơn)', price: '429.000đ', badge: 'HD 300 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD 500 NEW (500 hóa đơn)', price: '600.600đ', badge: 'HD 500 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD 1000 NEW (1.000 hóa đơn)', price: '958.100đ', badge: 'HD 1000 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD 2000 NEW (2.000 hóa đơn)', price: '1.430.000đ', badge: 'HD 2000 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD 5000 NEW (5.000 hóa đơn)', price: '3.074.500đ', badge: 'HD 5000 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD 10000 NEW (10.000 hóa đơn)', price: '5.148.000đ', badge: 'HD 10000 NEW', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'HD MAX NEW (>10.000 hóa đơn)', price: 'SL HĐ * 429đ', badge: 'HD MAX NEW', note: 'Đã bao gồm VAT 10%' }
             ],
             vnptBhxh: [
-                { term: '1y', name: '18 tháng - VNPT-VAN 10', price: '216.000đ', badge: '18 tháng', note: 'VNPT-VAN 10' },
-                { term: '1y', name: '18 tháng - VNPT-VAN 100', price: '540.000đ', badge: '18 tháng', note: 'VNPT-VAN 100' },
-                { term: '1y', name: '18 tháng - VNPT-VAN 1000', price: '864.000đ', badge: '18 tháng', note: 'VNPT-VAN 1000' },
-                { term: '1y', name: '18 tháng - VNPT-VAN Max', price: '1.188.000đ', badge: '18 tháng', note: 'VNPT-VAN Max' },
-                { term: '2y', name: '33 tháng - VNPT-VAN 10', price: '345.600đ', badge: '33 tháng', note: 'VNPT-VAN 10' },
-                { term: '2y', name: '33 tháng - VNPT-VAN 100', price: '864.000đ', badge: '33 tháng', note: 'VNPT-VAN 100' },
-                { term: '2y', name: '33 tháng - VNPT-VAN 1000', price: '1.382.400đ', badge: '33 tháng', note: 'VNPT-VAN 1000' },
-                { term: '2y', name: '33 tháng - VNPT-VAN Max', price: '1.900.800đ', badge: '33 tháng', note: 'VNPT-VAN Max' },
-                { term: '3y', name: '48 tháng - VNPT-VAN 10', price: '410.400đ', badge: '48 tháng', note: 'VNPT-VAN 10' },
-                { term: '3y', name: '48 tháng - VNPT-VAN 100', price: '1.026.000đ', badge: '48 tháng', note: 'VNPT-VAN 100' },
-                { term: '3y', name: '48 tháng - VNPT-VAN 1000', price: '1.641.600đ', badge: '48 tháng', note: 'VNPT-VAN 1000' },
-                { term: '3y', name: '48 tháng - VNPT-VAN Max', price: '2.257.200đ', badge: '48 tháng', note: 'VNPT-VAN Max' },
-                { term: '3y', name: '60 tháng - VNPT-VAN 10', price: '518.400đ', badge: '60 tháng', note: 'VNPT-VAN 10' },
-                { term: '3y', name: '60 tháng - VNPT-VAN 100', price: '1.296.000đ', badge: '60 tháng', note: 'VNPT-VAN 100' },
-                { term: '3y', name: '60 tháng - VNPT-VAN 1000', price: '1.900.800đ', badge: '60 tháng', note: 'VNPT-VAN 1000' },
-                { term: '3y', name: '60 tháng - VNPT-VAN Max', price: '2.538.000đ', badge: '60 tháng', note: 'VNPT-VAN Max' }
+                { term: '1y', name: '18 tháng - VNPT-VAN 10', price: '220.000đ', badge: '18 tháng', note: 'VNPT-VAN 10' },
+                { term: '1y', name: '18 tháng - VNPT-VAN 100', price: '550.000đ', badge: '18 tháng', note: 'VNPT-VAN 100' },
+                { term: '1y', name: '18 tháng - VNPT-VAN 1000', price: '880.000đ', badge: '18 tháng', note: 'VNPT-VAN 1000' },
+                { term: '1y', name: '18 tháng - VNPT-VAN Max', price: '1.210.000đ', badge: '18 tháng', note: 'VNPT-VAN Max' },
+                { term: '2y', name: '33 tháng - VNPT-VAN 10', price: '352.000đ', badge: '33 tháng', note: 'VNPT-VAN 10' },
+                { term: '2y', name: '33 tháng - VNPT-VAN 100', price: '880.000đ', badge: '33 tháng', note: 'VNPT-VAN 100' },
+                { term: '2y', name: '33 tháng - VNPT-VAN 1000', price: '1.408.000đ', badge: '33 tháng', note: 'VNPT-VAN 1000' },
+                { term: '2y', name: '33 tháng - VNPT-VAN Max', price: '1.936.000đ', badge: '33 tháng', note: 'VNPT-VAN Max' },
+                { term: '3y', name: '48 tháng - VNPT-VAN 10', price: '418.000đ', badge: '48 tháng', note: 'VNPT-VAN 10' },
+                { term: '3y', name: '48 tháng - VNPT-VAN 100', price: '1.045.000đ', badge: '48 tháng', note: 'VNPT-VAN 100' },
+                { term: '3y', name: '48 tháng - VNPT-VAN 1000', price: '1.672.000đ', badge: '48 tháng', note: 'VNPT-VAN 1000' },
+                { term: '3y', name: '48 tháng - VNPT-VAN Max', price: '2.299.000đ', badge: '48 tháng', note: 'VNPT-VAN Max' },
+                { term: '3y', name: '60 tháng - VNPT-VAN 10', price: '528.000đ', badge: '60 tháng', note: 'VNPT-VAN 10' },
+                { term: '3y', name: '60 tháng - VNPT-VAN 100', price: '1.320.000đ', badge: '60 tháng', note: 'VNPT-VAN 100' },
+                { term: '3y', name: '60 tháng - VNPT-VAN 1000', price: '1.936.000đ', badge: '60 tháng', note: 'VNPT-VAN 1000' },
+                { term: '3y', name: '60 tháng - VNPT-VAN Max', price: '2.585.000đ', badge: '60 tháng', note: 'VNPT-VAN Max' }
             ],
             vnptMtt: [
-                { term: 'all', name: 'MTT 100 – Số lượng 100 hóa đơn', price: '162.000đ', badge: 'MTT 100', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 500 – Số lượng 500 hóa đơn', price: '324.000đ', badge: 'MTT 500', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 1000 – Số lượng 1000 hóa đơn', price: '615.600đ', badge: 'MTT 1000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 1.500 – Số lượng 1.500 hóa đơn', price: '842.400đ', badge: 'MTT 1.500', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 5.000 – Số lượng 5.000 hóa đơn', price: '2.106.000đ', badge: 'MTT 5.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 10.000 – Số lượng 10.000 hóa đơn', price: '3.240.000đ', badge: 'MTT 10.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 50.000 – Số lượng 50.000 hóa đơn', price: '11.880.000đ', badge: 'MTT 50.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 100.000 – Số lượng 100.000 hóa đơn', price: '19.440.000đ', badge: 'MTT 100.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT 500.000 – Số lượng 500.000 hóa đơn', price: '70.200.000đ', badge: 'MTT 500.000', note: 'Đã bao gồm VAT 8%' },
-                { term: 'all', name: 'MTT Max – Từ 500,000 hóa đơn trở lên', price: 'SL HĐ * 108đ', badge: 'MTT Max', note: 'Đã bao gồm VAT 8%' }
+                { term: 'all', name: 'MTT 100 – Số lượng 100 hóa đơn', price: '165.000đ', badge: 'MTT 100', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 500 – Số lượng 500 hóa đơn', price: '330.000đ', badge: 'MTT 500', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 1000 – Số lượng 1000 hóa đơn', price: '627.000đ', badge: 'MTT 1000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 1.500 – Số lượng 1.500 hóa đơn', price: '858.000đ', badge: 'MTT 1.500', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 5.000 – Số lượng 5.000 hóa đơn', price: '2.145.000đ', badge: 'MTT 5.000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 10.000 – Số lượng 10.000 hóa đơn', price: '3.300.000đ', badge: 'MTT 10.000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 50.000 – Số lượng 50.000 hóa đơn', price: '12.100.000đ', badge: 'MTT 50.000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 100.000 – Số lượng 100.000 hóa đơn', price: '19.800.000đ', badge: 'MTT 100.000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT 500.000 – Số lượng 500.000 hóa đơn', price: '71.500.000đ', badge: 'MTT 500.000', note: 'Đã bao gồm VAT 10%' },
+                { term: 'all', name: 'MTT Max – Từ 500,000 hóa đơn trở lên', price: 'SL HĐ * 110đ', badge: 'MTT Max', note: 'Đã bao gồm VAT 10%' }
             ]
         };
 
@@ -1024,39 +1024,39 @@
                         <tbody class="divide-y divide-slate-200">
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Gia hạn chữ ký số VNPT CA Tổ chức DN</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 1 Năm - 1.249.855đ')">1.249.855đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 2 Năm - 2.151.163đ')">2.151.163đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 3 Năm - 2.859.055đ')">2.859.055đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 1 Năm - 1.273.000đ')">1.273.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 2 Năm - 2.191.000đ')">2.191.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Tổ chức DN 3 Năm - 2.912.000đ')">2.912.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Đăng ký mới VNPT-CA USB Token (Đã bao gồm Token) Tổ chức DN</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 1 Năm - 1.411.855đ')">1.411.855đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 2 Năm - 2.312.182đ')">2.312.182đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 3 Năm - 3.055.418đ')">3.055.418đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 1 Năm - 1.438.000đ')">1.438.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 2 Năm - 2.355.000đ')">2.355.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Tổ chức DN 3 Năm - 3.112.000đ')">3.112.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Gia hạn chữ ký số VNPT CA Cá nhân trong TCDN</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 1 Năm - 648.000đ')">648.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 2 Năm - 1.080.000đ')">1.080.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 3 Năm - 1.404.000đ')">1.404.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 1 Năm - 660.000đ')">660.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 2 Năm - 1.100.000đ')">1.100.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('Gia hạn VNPT-CA Cá nhân trong TCDN 3 Năm - 1.430.000đ')">1.430.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Đăng ký mới VNPT-CA USB Token (Đã bao gồm Token) Cá nhân trong TCDN</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 1 Năm - 810.000đ')">810.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 2 Năm - 1.242.000đ')">1.242.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 3 Năm - 1.566.000đ')">1.566.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 1 Năm - 825.000đ')">825.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 2 Năm - 1.265.000đ')">1.265.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('ĐK mới VNPT-CA Token Cá nhân trong TCDN 3 Năm - 1.595.000đ')">1.595.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Đăng ký VNPT SmartCA từ xa (Cho khách hàng TCDN)</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 1 Năm - 1.249.855đ')">1.249.855đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 2 Năm - 2.150.182đ')">2.150.182đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 3 Năm - 2.859.055đ')">2.859.055đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 1 Năm - 1.273.000đ')">1.273.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 2 Năm - 2.190.000đ')">2.190.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA TCDN 3 Năm - 2.912.000đ')">2.912.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-semibold text-slate-900">Đăng ký VNPT SmartCA từ xa (Cho khách hàng Cá nhân trong tổ chức)</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 1 Năm - 486.000đ')">486.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 2 Năm - 891.000đ')">891.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 3 Năm - 1.134.000đ')">1.134.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 1 Năm - 495.000đ')">495.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-brand-primary cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 2 Năm - 907.500đ')">907.500đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT SmartCA Cá nhân trong tổ chức 3 Năm - 1.155.000đ')">1.155.000đ</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1076,44 +1076,44 @@
                         <tbody class="divide-y divide-slate-200">
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-bold text-slate-900">VNPT-VAN 10</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (18 tháng) - 216.000đ')">216.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (33 tháng) - 345.600đ')">345.600đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (48 tháng) - 410.400đ')">410.400đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (60 tháng) - 518.400đ')">518.400đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (18 tháng) - 220.000đ')">220.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (33 tháng) - 352.000đ')">352.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (48 tháng) - 418.000đ')">418.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 10 (60 tháng) - 528.000đ')">528.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-bold text-slate-900">VNPT-VAN 100</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (18 tháng) - 540.000đ')">540.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (33 tháng) - 864.000đ')">864.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (48 tháng) - 1.026.000đ')">1.026.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (60 tháng) - 1.296.000đ')">1.296.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (18 tháng) - 550.000đ')">550.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (33 tháng) - 880.000đ')">880.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (48 tháng) - 1.045.000đ')">1.045.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 100 (60 tháng) - 1.320.000đ')">1.320.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-bold text-slate-900">VNPT-VAN 1000</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (18 tháng) - 864.000đ')">864.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (33 tháng) - 1.382.400đ')">1.382.400đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (48 tháng) - 1.641.600đ')">1.641.600đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (60 tháng) - 1.900.800đ')">1.900.800đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (18 tháng) - 880.000đ')">880.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (33 tháng) - 1.408.000đ')">1.408.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (48 tháng) - 1.672.000đ')">1.672.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN 1000 (60 tháng) - 1.936.000đ')">1.936.000đ</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="p-3.5 font-bold text-slate-900">VNPT-VAN Max</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (18 tháng) - 1.188.000đ')">1.188.000đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (33 tháng) - 1.900.800đ')">1.900.800đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (48 tháng) - 2.257.200đ')">2.257.200đ</td>
-                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (60 tháng) - 2.538.000đ')">2.538.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (18 tháng) - 1.210.000đ')">1.210.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (33 tháng) - 1.936.000đ')">1.936.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (48 tháng) - 2.299.000đ')">2.299.000đ</td>
+                                <td class="p-3.5 text-center font-bold text-emerald-700 cursor-pointer hover:underline" onclick="fillPackageToRegisterForm('VNPT BHXH VNPT-VAN Max (60 tháng) - 2.585.000đ')">2.585.000đ</td>
                             </tr>
                         </tbody>
                     </table>
                 `;
             } else if (tabKey === 'invoice') {
                 const invoiceRows = [
-                    { stt: 1, name: 'HD 300 NEW', qty: '300', price: '421.200đ' },
-                    { stt: 2, name: 'HD 500 NEW', qty: '500', price: '589.680đ' },
-                    { stt: 3, name: 'HD 1000 NEW', qty: '1.000', price: '940.680đ' },
-                    { stt: 4, name: 'HD 2000 NEW', qty: '2.000', price: '1.404.000đ' },
-                    { stt: 5, name: 'HD 5000 NEW', qty: '5.000', price: '3.018.600đ' },
-                    { stt: 6, name: 'HD 10000 NEW', qty: '10.000', price: '5.054.400đ' },
-                    { stt: 7, name: 'HD MAX NEW', qty: '>10.000', price: '= Số lượng HĐ * 421đ' }
+                    { stt: 1, name: 'HD 300 NEW', qty: '300', price: '429.000đ' },
+                    { stt: 2, name: 'HD 500 NEW', qty: '500', price: '600.600đ' },
+                    { stt: 3, name: 'HD 1000 NEW', qty: '1.000', price: '958.100đ' },
+                    { stt: 4, name: 'HD 2000 NEW', qty: '2.000', price: '1.430.000đ' },
+                    { stt: 5, name: 'HD 5000 NEW', qty: '5.000', price: '3.074.500đ' },
+                    { stt: 6, name: 'HD 10000 NEW', qty: '10.000', price: '5.148.000đ' },
+                    { stt: 7, name: 'HD MAX NEW', qty: '>10.000', price: '= Số lượng HĐ * 429đ' }
                 ];
                 container.innerHTML = `
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -1122,7 +1122,7 @@
                                 <th class="p-3.5 font-heading font-bold w-16 text-center">STT</th>
                                 <th class="p-3.5 font-heading font-bold">Tên gói cước VNPT INVOICE</th>
                                 <th class="p-3.5 font-heading font-bold text-center">Số lượng hóa đơn</th>
-                                <th class="p-3.5 font-heading font-bold text-right">Giá cước đã bao gồm VAT 8%</th>
+                                <th class="p-3.5 font-heading font-bold text-right">Giá cước đã bao gồm VAT 10%</th>
                                 <th class="p-3.5 font-heading font-bold text-center w-28">Thao tác</th>
                             </tr>
                         </thead>
@@ -1143,16 +1143,16 @@
                 `;
             } else if (tabKey === 'mtt') {
                 const mttRows = [
-                    { stt: 1, name: 'MTT 100 – Số lượng 100 hóa đơn', price: '162.000đ' },
-                    { stt: 2, name: 'MTT 500 – Số lượng 500 hóa đơn', price: '324.000đ' },
-                    { stt: 3, name: 'MTT 1000 – Số lượng 1000 hóa đơn', price: '615.600đ' },
-                    { stt: 4, name: 'MTT 1.500 – Số lượng 1.500 hóa đơn', price: '842.400đ' },
-                    { stt: 5, name: 'MTT 5.000 – Số lượng 5.000 hóa đơn', price: '2.106.000đ' },
-                    { stt: 6, name: 'MTT 10.000 – Số lượng 10.000 hóa đơn', price: '3.240.000đ' },
-                    { stt: 7, name: 'MTT 50.000 – Số lượng 50.000 hóa đơn', price: '11.880.000đ' },
-                    { stt: 8, name: 'MTT 100.000 – Số lượng 100.000 hóa đơn', price: '19.440.000đ' },
-                    { stt: 9, name: 'MTT 500.000 – Số lượng 500.000 hóa đơn', price: '70.200.000đ' },
-                    { stt: 10, name: 'MTT Max – Từ 500,000 hóa đơn trở lên', price: 'Số lượng hóa đơn * 108 đồng' }
+                    { stt: 1, name: 'MTT 100 – Số lượng 100 hóa đơn', price: '165.000đ' },
+                    { stt: 2, name: 'MTT 500 – Số lượng 500 hóa đơn', price: '330.000đ' },
+                    { stt: 3, name: 'MTT 1000 – Số lượng 1000 hóa đơn', price: '627.000đ' },
+                    { stt: 4, name: 'MTT 1.500 – Số lượng 1.500 hóa đơn', price: '858.000đ' },
+                    { stt: 5, name: 'MTT 5.000 – Số lượng 5.000 hóa đơn', price: '2.145.000đ' },
+                    { stt: 6, name: 'MTT 10.000 – Số lượng 10.000 hóa đơn', price: '3.300.000đ' },
+                    { stt: 7, name: 'MTT 50.000 – Số lượng 50.000 hóa đơn', price: '12.100.000đ' },
+                    { stt: 8, name: 'MTT 100.000 – Số lượng 100.000 hóa đơn', price: '19.800.000đ' },
+                    { stt: 9, name: 'MTT 500.000 – Số lượng 500.000 hóa đơn', price: '71.500.000đ' },
+                    { stt: 10, name: 'MTT Max – Từ 500,000 hóa đơn trở lên', price: 'Số lượng hóa đơn * 110 đồng' }
                 ];
                 container.innerHTML = `
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -1160,7 +1160,7 @@
                             <tr class="bg-purple-50 text-purple-900 border-b border-purple-200">
                                 <th class="p-3.5 font-heading font-bold w-16 text-center">STT</th>
                                 <th class="p-3.5 font-heading font-bold">Gói dịch vụ VNPT INVOICE MTT</th>
-                                <th class="p-3.5 font-heading font-bold text-right">Giá cước đã bao gồm VAT 8%</th>
+                                <th class="p-3.5 font-heading font-bold text-right">Giá cước đã bao gồm VAT 10%</th>
                                 <th class="p-3.5 font-heading font-bold text-center w-28">Thao tác</th>
                             </tr>
                         </thead>
