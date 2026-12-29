@@ -7,21 +7,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                        heading: ['Be Vietnam Pro', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            dark: '#072a49',
-                            primary: '#0b4f8a',
-                            secondary: '#1d4ed8',
+                            dark: '#003a70',
+                            primary: '#0066b3',
+                            secondary: '#0083d6',
                             accent: '#f59e0b'
                         }
                     }
@@ -29,6 +29,34 @@
             }
         }
     </script>
+<style>
+body{background:#f8fafc}
+header{border-bottom:0!important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#003a70,#0066b3,#00b4f0,#0066b3,#003a70);background-size:200% 100%;animation:vnflow 6s linear infinite}
+.vn-net,.vn-wave{position:absolute;pointer-events:none}
+.vn-net{inset:0;width:100%;height:100%}
+.vn-link{fill:none;stroke:#9ddcff;stroke-opacity:.35;stroke-dasharray:6 8;animation:vndash 3s linear infinite}
+.vn-dot{fill:#bfeaff;animation:vnpulse 2.4s ease-in-out infinite}
+.vn-wave{bottom:-1px;left:0;width:200%;height:60px;animation:vnwave 16s linear infinite}
+.vn-sign{display:block;width:min(320px,70%);margin:-4px auto 12px;fill:none;stroke:#7fd0ff;stroke-width:3;stroke-linecap:round}
+.vn-sign path{stroke-dasharray:1;animation:vnwrite 2.2s ease-out both}
+.main-tab-btn{transition:transform .2s,background-color .2s}
+.main-tab-btn:hover{transform:translateY(-3px)}
+.support-tab-panel:not(.hidden){animation:vnin .35s ease-out}
+#tab-panel-software .grid>div{transition:transform .2s,box-shadow .2s}
+#tab-panel-software .grid>div:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,102,179,.18)}
+aside h3,#bang-gia-vnpt h2{letter-spacing:-.01em}
+#bang-gia-vnpt{border-top:4px solid #0066b3}
+footer{background:linear-gradient(135deg,#002a52,#003a70)!important;color:#cfe8fb!important}
+:focus-visible{outline:3px solid #00b4f0;outline-offset:2px}
+@keyframes vnflow{to{background-position:200% 0}}
+@keyframes vndash{to{stroke-dashoffset:-28}}
+@keyframes vnpulse{50%{opacity:.25}}
+@keyframes vnwave{to{transform:translateX(-50%)}}
+@keyframes vnwrite{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes vnin{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
@@ -40,14 +68,15 @@
                 <span class="hidden md:inline text-slate-600">|</span>
                 <span class="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Online: <strong id="topbar-online-count" class="text-emerald-300 font-bold">--</strong></span>
+                    <span>Đang online: <strong id="topbar-online-count" class="text-emerald-300 font-bold">--</strong></span>
                 </span>
                 <span class="flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full">
                     <i class="fa-solid fa-eye text-sky-300 text-[11px]"></i>
-                    <span>Truy cập: <strong id="topbar-total-visits" class="text-sky-300 font-bold">--</strong></span>
+                    <span>Hôm nay: <strong id="topbar-today-visits" class="text-amber-300 font-bold">--</strong> • Tổng: <strong id="topbar-total-visits" class="text-sky-300 font-bold">--</strong></span>
                 </span>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="mailto:vutuan.hni@vnpt.vn" class="flex items-center gap-1.5 hover:text-amber-300 transition"><i class="fa-solid fa-envelope"></i><span>vutuan.hni@vnpt.vn</span></a>
                 <a href="https://zalo.me/0916731612" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 transition">
                     <span>Zalo: 0916.731.612</span>
                 </a>
@@ -85,14 +114,17 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="relative bg-gradient-to-br from-brand-dark via-brand-primary to-sky-800 text-white py-10 sm:py-14 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section class="relative bg-gradient-to-br vn-hero from-brand-dark via-brand-primary to-sky-500 text-white pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden">
+        <svg aria-hidden="true" class="vn-net" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice"><path class="vn-link" d="M60 70L190 150L120 260M1020 60L1130 180L960 240"/><circle class="vn-dot" style="animation-delay:0.0s" cx="60" cy="70" r="4"/><circle class="vn-dot" style="animation-delay:0.4s" cx="190" cy="150" r="4"/><circle class="vn-dot" style="animation-delay:0.8s" cx="120" cy="260" r="4"/><circle class="vn-dot" style="animation-delay:1.2000000000000002s" cx="1020" cy="60" r="4"/><circle class="vn-dot" style="animation-delay:1.6s" cx="1130" cy="180" r="4"/><circle class="vn-dot" style="animation-delay:2.0s" cx="960" cy="240" r="4"/></svg>
+        <svg aria-hidden="true" class="vn-wave" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#7fd0ff" opacity=".35" d="M0 40Q300 0 600 40T1200 40T1800 40T2400 40V90H0Z"/><path fill="#f8fafc" d="M0 60Q300 30 600 60T1200 60T1800 60T2400 60V90H0Z"/></svg>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span class="inline-flex items-center gap-2 text-xs font-semibold bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full mb-4">
                 <i class="fa-solid fa-circle-check text-amber-400"></i> Cổng Hỗ Trợ Khách Hàng Doanh Nghiệp &amp; Hộ Kinh Doanh
             </span>
             <h1 class="font-heading text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
                 Trung Tâm Hỗ Trợ Chữ Ký Số VNPT-CA &amp; Tiện Ích Thuế
             </h1>
+            <svg aria-hidden="true" class="vn-sign" viewBox="0 0 320 30"><path pathLength="1" d="M5 20C40 2 55 2 50 18S75 26 95 10S110 28 140 16S190 8 205 18S250 26 315 6"/></svg>
             <p class="text-blue-100 text-xs sm:text-sm max-w-2xl mx-auto mb-7">
                 Tài liệu xử lý lỗi ký số, kho phần mềm VNPT-CA &amp; Hải quan, tiện ích kế toán, tra cứu cán bộ quản lý thuế và bảng giá dịch vụ VNPT chính thức.
             </p>
@@ -696,12 +728,14 @@
                 <span>•</span>
                 <span class="flex items-center gap-1.5 text-slate-300">
                     <i class="fa-solid fa-eye text-sky-400"></i>
-                    <span>Tổng truy cập: <strong id="footer-total-visits" class="text-sky-400">--</strong></span>
+                    <span>Hôm nay: <strong id="footer-today-visits" class="text-amber-300">--</strong> • Tổng truy cập: <strong id="footer-total-visits" class="text-sky-400">--</strong></span>
                 </span>
                 <span>•</span>
                 <a href="https://zalo.me/0916731612" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">Zalo Kỹ Thuật: 0916.731.612</a>
                 <span>•</span>
                 <a href="tel:0916731612" class="text-amber-400 hover:underline font-semibold">Hotline: 0916.731.612</a>
+                <span>•</span>
+                <a href="mailto:vutuan.hni@vnpt.vn" class="text-sky-300 hover:underline font-semibold">Email: vutuan.hni@vnpt.vn</a>
             </div>
         </div>
     </footer>
@@ -728,52 +762,50 @@
         // ==========================================
         // 0. THỐNG KÊ NGƯỜI ONLINE & LƯỢT TRUY CẬP
         // ==========================================
-        const COUNTER_CONFIG = {
-            storageKey: 'vnpt_support_total_visits_v1',
-            baseVisits: 1240,
-            onlineMin: 6,
-            onlineMax: 19
-        };
+        const COUNTER_API = 'https://abacus.jasoncameron.dev';
+        const COUNTER_NS = 'admindvshotro-ca';
+
+        // Trả về số của bộ đếm; hit = true thì cộng thêm 1. Lỗi mạng trả về null.
+        async function counter(key, hit) {
+            try {
+                const r = await fetch(`${COUNTER_API}/${hit ? 'hit' : 'get'}/${COUNTER_NS}/${key}`, { cache: 'no-store' });
+                if (r.status === 404) return 0;
+                return r.ok ? (await r.json()).value : null;
+            } catch (e) { return null; }
+        }
+
+        // Mỗi tab chỉ được tính 1 lần cho mỗi khóa
+        async function countOnce(key) {
+            let done = false;
+            try { done = sessionStorage.getItem(key) === '1'; } catch (e) {}
+            const value = await counter(key, !done);
+            if (value !== null) { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
+            return value;
+        }
+
+        function showCount(ids, value) {
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value === null ? '--' : value.toLocaleString('vi-VN');
+            });
+        }
+
+        async function refreshVisitorStats() {
+            if (document.hidden) return;
+            const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
+            const slot = Math.floor(Date.now() / 300000); // khung 5 phút
+            const [total, today, now, prev] = await Promise.all([
+                countOnce('total'), countOnce('day-' + day),
+                countOnce('on-' + slot), counter('on-' + (slot - 1), false)
+            ]);
+            showCount(['topbar-total-visits', 'footer-total-visits'], total);
+            showCount(['topbar-today-visits', 'footer-today-visits'], today);
+            showCount(['topbar-online-count', 'footer-online-count'], now === null ? null : Math.max(now, prev || 0));
+        }
 
         function initVisitorStats() {
-            let totalVisits = COUNTER_CONFIG.baseVisits;
-            try {
-                const saved = parseInt(localStorage.getItem(COUNTER_CONFIG.storageKey) || '0', 10);
-                totalVisits = (Number.isFinite(saved) && saved > 0 ? saved : COUNTER_CONFIG.baseVisits) + 1;
-                localStorage.setItem(COUNTER_CONFIG.storageKey, String(totalVisits));
-            } catch (e) {
-                totalVisits = COUNTER_CONFIG.baseVisits + 1;
-            }
-
-            let currentOnline = Math.floor(
-                Math.random() * (COUNTER_CONFIG.onlineMax - COUNTER_CONFIG.onlineMin + 1)
-            ) + COUNTER_CONFIG.onlineMin;
-
-            const renderCounts = () => {
-                const formattedVisits = totalVisits.toLocaleString('vi-VN');
-                const onlineIds = ['topbar-online-count', 'footer-online-count'];
-                const visitIds = ['topbar-total-visits', 'footer-total-visits'];
-
-                onlineIds.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = String(currentOnline);
-                });
-                visitIds.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = formattedVisits;
-                });
-            };
-
-            renderCounts();
-
-            setInterval(() => {
-                const delta = Math.floor(Math.random() * 3) - 1; // -1, 0, hoặc +1
-                currentOnline = Math.min(
-                    COUNTER_CONFIG.onlineMax,
-                    Math.max(COUNTER_CONFIG.onlineMin, currentOnline + delta)
-                );
-                renderCounts();
-            }, 8000);
+            refreshVisitorStats();
+            setInterval(refreshVisitorStats, 60000);
         }
 
         // ==========================================
@@ -1352,5 +1384,6 @@
             calculateVatHelper();
         };
     </script>
+<script>switchSupportTab('software');</script>
 </body>
 </html>
